@@ -34,6 +34,15 @@ if (line.includes("!")) {
 if (line.trim() !== line || line.includes("\n")) {
   failures.push("entry is not a single clean line");
 }
+// Parent revision: commit-message shape — starts with the conventional
+// "hotfix: " prefix and keeps the time anchor that makes the joke land;
+// a bare revert with no hour would lose the Friday-5-PM sting.
+if (!/^hotfix: /.test(line)) {
+  failures.push("entry does not start with the 'hotfix: ' prefix");
+}
+if (!line.includes("4:59 PM")) {
+  failures.push("entry lost its 4:59 PM time anchor");
+}
 if (failures.length > 0) {
   for (const f of failures) console.error(`verify failed: ${f}`);
   process.exit(1);
